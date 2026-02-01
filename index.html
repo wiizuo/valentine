@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6eb, #ffd6e0);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+
+h1 {
+    color: #e6005c;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 80%;
+    max-width: 280px;
+    padding: 15px;
+    font-size: 20px;
+    margin: 10px auto;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    display: block;
+}
+
+#yes {
+    background-color: #ff4d79;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+#no {
+    background-color: #999;
+    color: white;
+    position: absolute;
+}
+
+#gif {
+    display: none;
+    margin-top: 20px;
+}
+
+img {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 14px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: float 3s linear forwards;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😅</button>
+
+    <div id="gif">
+        <h2>You had no choice 😈</h2>
+        <img src="https://media.giphy.com/media/I0MYt5jPR6QX5pnqM/giphy.gif" alt="Funny Gif">
+    </div>
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const gifDiv = document.getElementById("gif");
+
+function moveNoButton() {
+    const padding = 20;
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+
+    if (navigator.vibrate) navigator.vibrate(50);
+}
+
+noButton.addEventListener("touchstart", moveNoButton);
+noButton.addEventListener("mouseover", moveNoButton);
+
+yesButton.addEventListener("click", () => {
+    gifDiv.style.display = "block";
+    launchHearts();
+});
+
+function launchHearts() {
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
